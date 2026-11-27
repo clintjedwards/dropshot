@@ -34,7 +34,9 @@ indexmap = "2.14.0"
 multer = "3.1.0"
 paste = "1.0.15"
 percent-encoding = "2.3.2"
-rustls = { version = "0.23.40", default-features = false, features = ["aws_lc_rs", "logging", "std", "tls12"] }
+# No crypto provider for rustls or tokio-rustls, so the program using dropshot picks one; Gofer uses ring. The tests get
+# aws-lc-rs from their dev-dependencies.
+rustls = { version = "0.23.40", default-features = false, features = ["logging", "std", "tls12"] }
 rustls-pemfile = "2.2.0"
 scopeguard = "1.2.0"
 semver = "1.0.28"
@@ -44,7 +46,7 @@ serde_urlencoded = "0.7.1"
 sha1 = "0.11.0"
 simple-mermaid = { version = "0.2.0", optional = true }
 thiserror = "2.0.18"
-tokio-rustls = { version = "0.26.4", default-features = false, features = ["aws_lc_rs", "logging", "tls12"] }
+tokio-rustls = { version = "0.26.4", default-features = false, features = ["logging", "tls12"] }
 toml = "1.1.2"
 tracing = "0.1.41"
 tracing-subscriber = "0.3.19"
